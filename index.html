@@ -207,6 +207,8 @@
       box-shadow: 0 22px 45px rgba(156, 39, 176, 0.55);
       transition: transform 0.4s ease;
       animation: gentlePulse 3.2s infinite;
+      overflow: hidden;
+      position: relative;
     }
 
     @keyframes gentlePulse {
@@ -219,17 +221,31 @@
       transform: scale(1.05);
     }
 
-    .photo-placeholder {
+    .photo-frame img {
       width: 100%;
       height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-placeholder-fallback {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      right: 7px;
+      bottom: 7px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #f3e5f5, #e1bee7);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 5.8rem;
+      font-size: 5.5rem;
       color: #7b1fa2;
       box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.95);
+      z-index: 1;
       user-select: none;
     }
 
@@ -383,23 +399,16 @@
       </div>
     </div>
 
-    <!-- Photo area -->
-    <div class="photo-frame">
-      <div class="photo-placeholder">
-        👑
-      </div>
-    </div>
-
-     <!-- Photo area with Google Drive image using alternative URL format -->
+    <!-- Photo area with new Google Drive image -->
     <div class="photo-frame">
       <div class="photo-placeholder-fallback">👑</div>
-      <img src="https://drive.google.com/thumbnail?id=179WDnOluNKROBUmZg_wjhBGmnENZoLuU&sz=w400" alt="Kavya" onerror="this.style.display='none'" onload="this.previousElementSibling.style.display='none'">
+      <img src="https://drive.google.com/thumbnail?id=1Qh7u9O6Vs28mjp9K52KJaYif1Nqaojf6&sz=w400" alt="Kavya" onerror="this.style.display='none'" onload="this.previousElementSibling.style.display='none'">
     </div>
 
     <div class="message-box" id="personalMessage">
       Kavya, every second with you is a gift. 🌟<br>
-      Today the universe celebrates YOU — my dear.<br>
-      Hey Kavya, manam life long kalisi undam<br>
+      Today the universe celebrates YOU — my love, my light.<br>
+      Hey Kavya, manam life long kalisi undam no matter what<br>
       you will be my best partner forever 💜
     </div>
 
@@ -485,6 +494,7 @@
         document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
       }
       
+      // Run immediately and then every second
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
